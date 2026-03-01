@@ -1,0 +1,329 @@
+openapi: 3.0.3
+info:
+  title: OTA Fleet Manager API
+  version: 0.1.0
+servers:
+  - url: http://localhost:3000
+paths:
+  /auth/register:
+    post:
+      summary: Register local user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewUser'
+      responses:
+        '200':
+          description: success
+  /auth/login:
+    post:
+      summary: Local login
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '200':
+          description: logged in
+  /auth/logout:
+    get:
+      summary: Log out
+      responses:
+        '200':
+          description: logged out
+  /auth/google:
+    get:
+      summary: Google Oauth login
+  /auth/status:
+    get:
+      summary: Get current user session
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user:
+                    $ref: '#/components/schemas/User'
+  /api/ping:
+    get:
+      summary: health check
+      responses:
+        '200':
+          description: ok
+  /api/images:
+    get:
+      summary: list images
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Image'
+    post:
+      summary: upload image
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                version:
+                  type: string
+      responses:
+        '200':
+          description: uploaded
+  /api/images/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    delete:
+      summary: delete image
+      responses:
+        '200':
+          description: deleted
+  /api/images/{id}/properties:
+    put:
+      summary: update image properties
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                  properties:
+                    type: object
+  /api/images/{id}/download:
+    get:
+      summary: download binary
+  /api/fleets:
+    get:
+      summary: list fleets
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Fleet'
+    post:
+      summary: create fleet
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewFleet'
+      responses:
+        '200':
+          description: created
+  /api/fleets/{fleetId}:
+    delete:
+      summary: delete fleet and devices
+      parameters:
+        - name: fleetId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: deleted
+  /api/fleets/{fleetId}/devices:
+    get:
+      summary: list devices in fleet
+      parameters:
+        - name: fleetId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Device'
+    post:
+      summary: add device to fleet
+      parameters:
+        - name: fleetId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                deviceId:
+                  type: string
+      responses:
+        '200':
+          description: added
+  /api/fleets/{fleetId}/devices/{deviceId}:
+    delete:
+      summary: remove a device from fleet
+      parameters:
+        - name: fleetId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: deviceId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: removed
+  /api/fleets/{fleetId}/flash:
+    post:
+      summary: flash devices in fleet
+      parameters:
+        - name: fleetId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                imageId:
+                  type: string
+                deviceIds:
+                  type: array
+                  items:
+                    type: string
+                scope:
+                  type: string
+      responses:
+        '200':
+          description: flashed
+  /api/admin/users:
+    get:
+      summary: list all users (admin only)
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/User'
+  /api/admin/customers:
+    get:
+      summary: list customers (admin only)
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Customer'
+    post:
+      summary: create customer (admin only)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Customer'
+      responses:
+        '200':
+          description: created
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        _id:
+          type: string
+        username:
+          type: string
+        googleId:
+          type: string
+        role:
+          type: string
+    NewUser:
+      type: object
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+    Image:
+      type: object
+      properties:
+        _id:
+          type: string
+        filename:
+          type: string
+        size:
+          type: integer
+        version:
+          type: string
+        properties:
+          type: object
+    Fleet:
+      type: object
+      properties:
+        _id:
+          type: string
+        name:
+          type: string
+    NewFleet:
+      type: object
+      properties:
+        name:
+          type: string
+    Device:
+      type: object
+      properties:
+        _id:
+          type: string
+        deviceId:
+          type: string
+        currentImage:
+          $ref: '#/components/schemas/Image'
+    Customer:
+      type: object
+      properties:
+        _id:
+          type: string
+        name:
+          type: string

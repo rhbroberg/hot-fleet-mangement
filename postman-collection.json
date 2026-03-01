@@ -1,0 +1,417 @@
+{
+  "info": {
+    "name": "OTA Fleet Management API",
+    "description": "Postman collection for testing the OTA Fleet Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"testuser\",\n  \"password\": \"testpass123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"testuser\",\n  \"password\": \"testpass123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Logout User",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/logout",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "logout"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Organizations",
+      "item": [
+        {
+          "name": "List User Organizations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/organizations",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "organizations"]
+            },
+            "description": "Lists all organizations the authenticated user belongs to"
+          }
+        },
+        {
+          "name": "Create Organization",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Acme Corp\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/organizations",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "organizations"]
+            },
+            "description": "Creates a new organization with the authenticated user as owner"
+          }
+        },
+        {
+          "name": "Delete Organization",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/organizations/{{orgId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "organizations", "{{orgId}}"]
+            },
+            "description": "Deletes an organization (owner only). Cascades and deletes all fleets and devices."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fleets",
+      "item": [
+        {
+          "name": "List Fleets in Organization",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orgs/{{orgId}}/fleets",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orgs", "{{orgId}}", "fleets"]
+            },
+            "description": "Lists all fleets in the specified organization"
+          }
+        },
+        {
+          "name": "Create Fleet",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Fleet A - West Coast\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orgs/{{orgId}}/fleets",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orgs", "{{orgId}}", "fleets"]
+            },
+            "description": "Creates a new fleet in the organization"
+          }
+        },
+        {
+          "name": "Delete Fleet",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orgs/{{orgId}}/fleets/{{fleetId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orgs", "{{orgId}}", "fleets", "{{fleetId}}"]
+            },
+            "description": "Deletes a fleet (cascades delete all devices)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Devices",
+      "item": [
+        {
+          "name": "List Devices in Fleet",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orgs/{{orgId}}/fleets/{{fleetId}}/devices",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orgs", "{{orgId}}", "fleets", "{{fleetId}}", "devices"]
+            },
+            "description": "Lists all devices in a fleet"
+          }
+        },
+        {
+          "name": "Register Device",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"deviceId\": \"DEVICE-001\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orgs/{{orgId}}/fleets/{{fleetId}}/devices",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orgs", "{{orgId}}", "fleets", "{{fleetId}}", "devices"]
+            },
+            "description": "Registers a new device in a fleet"
+          }
+        },
+        {
+          "name": "Remove Device",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orgs/{{orgId}}/fleets/{{fleetId}}/devices/{{deviceId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orgs", "{{orgId}}", "fleets", "{{fleetId}}", "devices", "{{deviceId}}"]
+            },
+            "description": "Removes a device from a fleet"
+          }
+        },
+        {
+          "name": "Bind Image to Device",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"imageId\": \"{{imageId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orgs/{{orgId}}/fleets/{{fleetId}}/devices/{{deviceId}}/image",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orgs", "{{orgId}}", "fleets", "{{fleetId}}", "devices", "{{deviceId}}", "image"]
+            },
+            "description": "Binds an image to a device (assigns firmware version)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Images",
+      "item": [
+        {
+          "name": "List Images in Fleet",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orgs/{{orgId}}/fleets/{{fleetId}}/images",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orgs", "{{orgId}}", "fleets", "{{fleetId}}", "images"]
+            },
+            "description": "Lists all images available in a fleet"
+          }
+        },
+        {
+          "name": "Upload Image",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "firmware-v1.0.bin",
+                  "disabled": false
+                },
+                {
+                  "key": "version",
+                  "type": "text",
+                  "value": "1.0.0",
+                  "disabled": false
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orgs/{{orgId}}/fleets/{{fleetId}}/images",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orgs", "{{orgId}}", "fleets", "{{fleetId}}", "images"]
+            },
+            "description": "Uploads a new firmware image to a fleet"
+          }
+        },
+        {
+          "name": "Delete Image",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orgs/{{orgId}}/fleets/{{fleetId}}/images/{{imageId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orgs", "{{orgId}}", "fleets", "{{fleetId}}", "images", "{{imageId}}"]
+            },
+            "description": "Deletes a firmware image from a fleet"
+          }
+        },
+        {
+          "name": "Download Image",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orgs/{{orgId}}/fleets/{{fleetId}}/images/{{imageId}}/download",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orgs", "{{orgId}}", "fleets", "{{fleetId}}", "images", "{{imageId}}", "download"]
+            },
+            "description": "Downloads a firmware image file"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Flash Operations",
+      "item": [
+        {
+          "name": "Start Flash Job",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"imageId\": \"{{imageId}}\",\n  \"deviceIds\": [\"DEVICE-001\", \"DEVICE-002\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orgs/{{orgId}}/fleets/{{fleetId}}/flash",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orgs", "{{orgId}}", "fleets", "{{fleetId}}", "flash"]
+            },
+            "description": "Starts an OTA flash job to push image to multiple devices"
+          }
+        },
+        {
+          "name": "Get Flash Job Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orgs/{{orgId}}/fleets/{{fleetId}}/flash/{{jobId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orgs", "{{orgId}}", "fleets", "{{fleetId}}", "flash", "{{jobId}}"]
+            },
+            "description": "Gets the status of an OTA flash job"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "List All Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "users"]
+            },
+            "description": "Lists all users (admin only)"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "orgId",
+      "value": "",
+      "type": "string",
+      "description": "Organization ID - obtain from Create Organization or List Organizations"
+    },
+    {
+      "key": "fleetId",
+      "value": "",
+      "type": "string",
+      "description": "Fleet ID - obtain from Create Fleet or List Fleets"
+    },
+    {
+      "key": "deviceId",
+      "value": "",
+      "type": "string",
+      "description": "Device ID string - example: DEVICE-001"
+    },
+    {
+      "key": "imageId",
+      "value": "",
+      "type": "string",
+      "description": "Image ID - obtain from List Images"
+    },
+    {
+      "key": "jobId",
+      "value": "",
+      "type": "string",
+      "description": "Flash Job ID - obtain from Start Flash Job"
+    }
+  ]
+}
